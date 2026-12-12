@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Quick Question for You 🥺</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; background: #fef6e4; color: #001858;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; padding: 20px;
+      text-align: center; overflow: hidden;
+    }
+    .emoji-face { font-size: 4.5rem; margin-bottom: 12px; transition: transform 0.2s; }
+    h1 { font-size: 1.5rem; margin: 0 0 24px; max-width: 340px; }
+    .btn-row { display: flex; gap: 16px; align-items: center; justify-content: center; }
+    #yesBtn {
+      background: #f582ae; color: #001858; border: none; padding: 14px 28px;
+      font-size: 1.1rem; font-weight: bold; border-radius: 14px; cursor: pointer;
+      transition: all 0.2s ease; box-shadow: 0 6px 15px rgba(245, 130, 174, 0.4);
+    }
+    #noBtn {
+      background: #e0e0e0; color: #555; border: none; padding: 12px 22px;
+      font-size: 1rem; border-radius: 14px; cursor: pointer; position: relative;
+    }
+    #ticket {
+      display: none; background: #fff; border: 3px solid #f582ae;
+      border-radius: 20px; padding: 24px; max-width: 340px; width: 100%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    .spin-box {
+      background: #fef6e4; padding: 14px; border-radius: 12px; margin: 16px 0;
+      font-weight: bold; font-size: 1.1rem; color: #d90429;
+    }
+    .spin-btn {
+      background: #8bd3dd; color: #001858; border: none; padding: 10px 18px;
+      border-radius: 10px; font-weight: bold; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="askScreen">
+    <div class="emoji-face" id="face">🥺</div>
+    <h1 id="questionText">Will you go on a date with me soon?</h1>
+    <div class="btn-row">
+      <button id="yesBtn" onclick="acceptDate()">Yes! 💖</button>
+      <button id="noBtn" onmouseover="dodgeNo()" onclick="dodgeNo()">No</button>
+    </div>
+  </div>
+
+  <div id="ticket">
+    <div style="font-size:3rem;">🥳🎉</div>
+    <h2 style="margin:8px 0;">It's Official!</h2>
+    <p style="font-size:0.9rem; margin:0;">You just unlocked a 100% VIP Date Pass.</p>
+    <div class="spin-box" id="foodResult">Tap below to pick our food! 🍽️</div>
+    <button class="spin-btn" onclick="spinFood()">🎲 Spin Date Idea</button>
+    <p style="font-size:0.8rem; opacity:0.7; margin-top:16px;">Send me a screenshot of your spin result! 💌</p>
+  </div>
+
+  <script>
+    let dodges = 0;
+    const phrases = [
+      "Are you sure? 🥺",
+      "Think again! 😭",
+      "Nice try, button is broken!",
+      "Wrong button, tap the pink one! 💕",
+      "Okay now you're just teasing 😂"
+    ];
+    const faces = ["🥺", "😢", "😭", "🥹", "👉👈"];
+
+    function dodgeNo() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const x = Math.floor(Math.random() * 180) - 90;
+      const y = Math.floor(Math.random() * 180) - 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      dodges++;
+      document.getElementById('questionText').textContent = phrases[dodges % phrases.length];
+      document.getElementById('face').textContent = faces[dodges % faces.length];
+      yesBtn.style.transform = `scale(${1 + dodges * 0.12})`;
+    }
+
+    function acceptDate() {
+      document.getElementById('askScreen').style.display = 'none';
+      document.getElementById('ticket').style.display = 'block';
+    }
+
+    function spinFood() {
+      const options = [
+        "🍜 Ramen & Milk Tea",
+        "🍔 Burgers & Fries",
+        "🍕 Pizza & Movie Night",
+        "🍗 Street Food & Sunset Walk",
+        "🍰 Cafe Hopping & Dessert"
+      ];
+      const pick = options[Math.floor(Math.random() * options.length)];
+      document.getElementById('foodResult').textContent = pick;
+    }
+  </script>
+</body>
+</html>
